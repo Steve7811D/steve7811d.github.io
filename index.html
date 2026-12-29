@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7ff">
+  <meta name="description" content="导航站点暂时离开公告：由于网站托管平台加强校验，导航将暂时离开一段时间，期待以更好的形式与大家见面。">
+  <title>导航｜暂时离开</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+  <style>
+    :root {
+      --ink: #171c36;
+      --text: #3a4563;
+      --muted: #5f6a88;
+      --paper: #f5f7ff;
+      --route: #4f6ef7;
+      --violet: #7b5cf7;
+      --signal: #ff5b6e;
+      --line: #cfd9ff;
+      --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --page-gutter: clamp(22px, 4.5vw, 64px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--paper);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--text);
+      background: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* 地图坐标纸：只在画面中央隐约浮现，给公告页一点“导航”的语境。 */
+    body::before {
+      position: fixed;
+      z-index: -2;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(79, 110, 247, .055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79, 110, 247, .055) 1px, transparent 1px);
+      background-size: 58px 58px;
+      content: "";
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 88% 82% at 63% 46%, #000 8%, transparent 76%);
+      mask-image: radial-gradient(ellipse 88% 82% at 63% 46%, #000 8%, transparent 76%);
+    }
+
+    body::after {
+      position: fixed;
+      z-index: -3;
+      top: -25vw;
+      right: -16vw;
+      width: 68vw;
+      min-width: 480px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 157, 255, .42) 0%, rgba(211, 221, 255, .27) 42%, transparent 70%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .site-header,
+    .notice,
+    .site-footer {
+      width: min(1240px, calc(100% - var(--page-gutter) * 2));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 92px;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-decoration: none;
+    }
+
+    .brand img {
+      display: block;
+      width: 46px;
+      height: 46px;
+      padding: 3px;
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 9px 24px rgba(67, 87, 174, .14);
+    }
+
+    .service-state {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      padding: 9px 15px;
+      border: 1px solid rgba(79, 110, 247, .14);
+      border-radius: 999px;
+      color: #546080;
+      background: rgba(255, 255, 255, .62);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .05em;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .service-state::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--signal);
+      box-shadow: 0 0 0 4px rgba(255, 91, 110, .13);
+      content: "";
+    }
+
+    .notice {
+      display: grid;
+      flex: 1;
+      grid-template-columns: minmax(0, 1.04fr) minmax(380px, .96fr);
+      gap: clamp(38px, 5.8vw, 88px);
+      align-items: center;
+      padding-block: clamp(26px, 4.5vh, 58px) clamp(36px, 5vh, 60px);
+    }
+
+    .intro {
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      color: #606c8e;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: .1em;
+    }
+
+    .kicker::before {
+      width: 32px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--route);
+      content: "";
+    }
+
+    h1 {
+      margin: 25px 0 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(4.1rem, 7.25vw, 6.8rem);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -.065em;
+    }
+
+    h1 > span {
+      display: block;
+      margin-left: .2em;
+    }
+
+    h1 .full-stop {
+      display: inline;
+      margin-left: .02em;
+      color: var(--signal);
+    }
+
+    .message {
+      position: relative;
+      max-width: 33em;
+      margin-top: clamp(34px, 5vh, 48px);
+      padding-left: 26px;
+    }
+
+    .message::before {
+      position: absolute;
+      top: .55em;
+      bottom: .55em;
+      left: 0;
+      width: 2px;
+      border-radius: 2px;
+      background: linear-gradient(to bottom, var(--route), rgba(79, 110, 247, .12));
+      content: "";
+    }
+
+    .message p {
+      margin: 0;
+      color: var(--text);
+      font-size: clamp(1.06rem, 1.52vw, 1.23rem);
+      font-weight: 450;
+      line-height: 2.04;
+      letter-spacing: .012em;
+    }
+
+    .signoff {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 30px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: .06em;
+    }
+
+    .signoff-route {
+      position: relative;
+      flex: 0 0 auto;
+      width: 44px;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, rgba(79, 110, 247, .72) 0 5px, transparent 5px 9px);
+    }
+
+    .signoff-route::after {
+      position: absolute;
+      top: 50%;
+      right: -2px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--signal);
+      content: "";
+      transform: translateY(-50%);
+    }
+
+    /* 主视觉：一张正在把路线“交还给远方”的小地图。 */
+    .map-art {
+      position: relative;
+      min-width: 0;
+      margin: 0;
+    }
+
+    .map-art::before {
+      position: absolute;
+      z-index: 0;
+      inset: 24px -11px 58px 22px;
+      border-radius: 36px;
+      background: #c8d4ff;
+      content: "";
+      transform: rotate(2.3deg);
+    }
+
+    .map-frame {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      aspect-ratio: 16 / 15;
+      border: 1px solid rgba(255, 255, 255, .88);
+      border-radius: 34px;
+      background: #e8edff;
+      box-shadow: 0 28px 62px rgba(52, 69, 148, .2), 0 3px 0 rgba(255, 255, 255, .5) inset;
+    }
+
+    .map-frame svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .map-art figcaption {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 19px 4px 0;
+      color: #5f6a88;
+      font-size: 13px;
+      letter-spacing: .04em;
+    }
+
+    .map-art figcaption strong {
+      color: #36415f;
+      font-weight: 600;
+      letter-spacing: .05em;
+    }
+
+    .caption-divider {
+      width: 1px;
+      height: 13px;
+      background: #bdc9ed;
+    }
+
+    .caption-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--route);
+      box-shadow: 0 0 0 4px rgba(79, 110, 247, .12);
+    }
+
+    .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 0 0 calc(24px + env(safe-area-inset-bottom, 0px));
+      color: #65708f;
+      font-size: 12px;
+      letter-spacing: .06em;
+    }
+
+    /* SVG 内的地图插画 */
+    .map-blocks rect,
+    .map-blocks circle {
+      fill: rgba(255, 255, 255, .48);
+      stroke: rgba(170, 187, 246, .64);
+      stroke-width: 1.4;
+    }
+
+    .map-labels {
+      fill: #586583;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .16em;
+      opacity: .88;
+    }
+
+    .route-casing,
+    .route-base {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw-route 1.8s cubic-bezier(.2, .75, .2, 1) .25s forwards;
+    }
+
+    .route-casing {
+      stroke: rgba(255, 255, 255, .92);
+      stroke-width: 17;
+    }
+
+    .route-base {
+      stroke: url(#route-gradient);
+      stroke-width: 8;
+    }
+
+    .route-flow {
+      fill: none;
+      stroke: rgba(255, 255, 255, .88);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-dasharray: 1 21;
+      animation: flow-route 2.8s linear 1.65s infinite;
+    }
+
+    .pin-halo {
+      fill: none;
+      stroke: var(--signal);
+      stroke-width: 2;
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pin-halo 2.7s ease-out 1.55s 2;
+    }
+
+    .pin-body {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: pin-arrive .72s cubic-bezier(.2, 1.35, .4, 1) .72s both;
+    }
+
+    .destination,
+    .destination-label {
+      opacity: 0;
+      animation: fade-in .6s ease-out 1.65s forwards;
+    }
+
+    .compass {
+      fill: rgba(255, 255, 255, .58);
+      stroke: rgba(170, 187, 246, .72);
+      stroke-width: 1.2;
+    }
+
+    @keyframes draw-route {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes flow-route {
+      from { stroke-dashoffset: 242; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes pin-halo {
+      0% { opacity: .48; transform: scale(.82); }
+      100% { opacity: 0; transform: scale(2.15); }
+    }
+
+    @keyframes pin-arrive {
+      from { opacity: 0; transform: translateY(-12px) scale(.82); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fade-in {
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 980px) {
+      .site-header,
+      .notice,
+      .site-footer {
+        width: min(670px, calc(100% - var(--page-gutter) * 2));
+      }
+
+      .notice {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+        align-items: start;
+        padding-top: 28px;
+      }
+
+      h1 {
+        font-size: clamp(4rem, 12.8vw, 6.3rem);
+      }
+
+      .map-art {
+        width: 100%;
+        max-width: 610px;
+        margin-inline: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      :root {
+        --page-gutter: 22px;
+      }
+
+      .site-header {
+        min-height: 74px;
+      }
+
+      .brand {
+        gap: 10px;
+        font-size: 19px;
+      }
+
+      .brand img {
+        width: 41px;
+        height: 41px;
+        border-radius: 13px;
+      }
+
+      .service-state {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+
+      .notice {
+        gap: 32px;
+        padding-top: 24px;
+        padding-bottom: 34px;
+      }
+
+      .kicker {
+        font-size: 13px;
+      }
+
+      h1 {
+        margin-top: 20px;
+        font-size: clamp(3.25rem, 16.2vw, 4.8rem);
+        line-height: 1.06;
+      }
+
+      h1 > span {
+        margin-left: .08em;
+      }
+
+      .message {
+        margin-top: 30px;
+        padding-left: 20px;
+      }
+
+      .message p {
+        font-size: 1.04rem;
+        line-height: 1.95;
+      }
+
+      .signoff {
+        margin-top: 24px;
+        font-size: 12px;
+      }
+
+      .map-frame {
+        aspect-ratio: 4 / 3.55;
+        border-radius: 26px;
+      }
+
+      .map-art::before {
+        inset: 18px -7px 46px 14px;
+        border-radius: 29px;
+      }
+
+      .map-art figcaption {
+        flex-wrap: wrap;
+        gap: 8px 10px;
+        margin-top: 16px;
+        font-size: 12px;
+      }
+
+      .caption-divider {
+        display: none;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    @media (max-height: 760px) and (min-width: 981px) {
+      .site-header {
+        min-height: 76px;
+      }
+
+      .notice {
+        padding-top: 18px;
+        padding-bottom: 26px;
+      }
+
+      h1 {
+        font-size: clamp(3.8rem, 6.5vw, 6rem);
+      }
+
+      .message {
+        margin-top: 28px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .route-casing,
+      .route-base,
+      .route-flow,
+      .pin-halo,
+      .pin-body,
+      .destination,
+      .destination-label {
+        animation: none;
+      }
+
+      .route-casing,
+      .route-base {
+        stroke-dashoffset: 0;
+      }
+
+      .route-flow {
+        opacity: .65;
+      }
+
+      .destination,
+      .destination-label {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="导航首页">
+      <img src="favicon.png" width="46" height="46" alt="">
+      <span>导航</span>
+    </a>
+    <p class="service-state">暂停服务</p>
+  </header>
+
+  <main class="notice" id="notice">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="kicker">来自导航站点的一则公告</p>
+      <h1 id="page-title">导航，<span>暂时离开<span class="full-stop">。</span></span></h1>
+
+      <div class="message">
+        <p>由于网站托管平台加强校验，<br>导航将暂时离开一段时间，<br>期待以更好的形式与大家见面。</p>
+      </div>
+
+      <p class="signoff">
+        <span class="signoff-route" aria-hidden="true"></span>
+        等待下一次，为你重新指路。
+      </p>
+    </section>
+
+    <figure class="map-art" aria-labelledby="map-caption">
+      <div class="map-frame">
+        <svg viewBox="0 0 640 600" role="img" aria-labelledby="map-title map-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="map-title">从暂歇点通往“更好的形式”的路线</title>
+          <desc id="map-desc">一条蓝紫色路线从“暂歇点”出发，在浅色地图上蜿蜒通向右上角的“更好的形式”。</desc>
+          <defs>
+            <linearGradient id="map-background" x1="0" y1="0" x2="640" y2="600" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#fafbff"/>
+              <stop offset=".56" stop-color="#e9eeff"/>
+              <stop offset="1" stop-color="#dce5ff"/>
+            </linearGradient>
+            <linearGradient id="route-gradient" x1="220" y1="401" x2="584" y2="153" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#4f6ef7"/>
+              <stop offset=".58" stop-color="#6a5df6"/>
+              <stop offset="1" stop-color="#9a8dff"/>
+            </linearGradient>
+            <pattern id="map-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="1.25" fill="#5673e7" opacity=".16"/>
+            </pattern>
+            <filter id="pin-shadow" x="-80%" y="-80%" width="260%" height="280%">
+              <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#182457" flood-opacity=".26"/>
+            </filter>
+            <clipPath id="map-clip">
+              <rect width="640" height="600" rx="34"/>
+            </clipPath>
+            <g id="street-network">
+              <path d="M-50 252C80 238 138 165 252 160S438 230 680 148"/>
+              <path d="M38 660C84 512 160 480 236 458S485 432 680 512"/>
+              <path d="M344-40C342 90 402 152 384 246S250 424 272 660"/>
+              <path d="M680 372C558 348 530 292 526 216"/>
+            </g>
+          </defs>
+
+          <g clip-path="url(#map-clip)">
+            <rect width="640" height="600" fill="url(#map-background)"/>
+            <rect width="640" height="600" fill="url(#map-dots)"/>
+
+            <g class="map-blocks">
+              <rect x="42" y="104" width="136" height="106" rx="22" transform="rotate(-5 42 104)"/>
+              <rect x="438" y="40" width="148" height="94" rx="23" transform="rotate(7 438 40)"/>
+              <rect x="40" y="398" width="120" height="116" rx="22" transform="rotate(4 40 398)"/>
+              <rect x="382" y="434" width="162" height="112" rx="25" transform="rotate(-5 382 434)"/>
+              <circle cx="532" cy="318" r="49"/>
+              <rect x="418" y="260" width="95" height="66" rx="19" transform="rotate(-8 418 260)"/>
+            </g>
+
+            <use href="#street-network" fill="none" stroke="#bdcaff" stroke-width="21" stroke-linecap="round" opacity=".52"/>
+            <use href="#street-network" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+
+            <g fill="none" stroke="#c2cffb" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 9" opacity=".72">
+              <path d="M40 64H602"/>
+              <path d="M80 310H375"/>
+              <path d="M530 38V570"/>
+              <path d="M52 556H605"/>
+              <path d="M142 334L170 610"/>
+              <path d="M376 368H674"/>
+            </g>
+
+            <g class="map-labels">
+              <text x="72" y="166" transform="rotate(-5 72 166)">教学区</text>
+              <text x="456" y="114" transform="rotate(7 456 114)">图书馆</text>
+              <text x="69" y="464" transform="rotate(4 69 464)">操场</text>
+              <text x="409" y="498" transform="rotate(-5 409 498)">生活区</text>
+            </g>
+
+            <g opacity=".8">
+              <circle class="compass" cx="59" cy="58" r="23"/>
+              <path d="M59 40L65 59L59 56L53 59Z" fill="#4f6ef7"/>
+              <text x="59" y="86" text-anchor="middle" fill="#5f6b8b" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11" letter-spacing=".12em">北</text>
+            </g>
+
+            <path class="route-casing" pathLength="1" d="M220 401C282 440 286 371 348 350C404 331 410 266 466 242C520 219 555 208 584 153"/>
+            <path class="route-base" pathLength="1" d="M220 401C282 440 286 371 348 350C404 331 410 266 466 242C520 219 555 208 584 153"/>
+            <path class="route-flow" d="M220 401C282 440 286 371 348 350C404 331 410 266 466 242C520 219 555 208 584 153"/>
+
+            <g class="destination-label">
+              <text x="608" y="61" text-anchor="end" fill="#5f6a88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="500" letter-spacing=".18em">下一站</text>
+              <text x="608" y="91" text-anchor="end" fill="#26315b" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="23" font-weight="700" letter-spacing=".04em">更好的形式</text>
+            </g>
+
+            <g class="destination">
+              <circle cx="584" cy="153" r="17" fill="#fff" opacity=".48"/>
+              <circle cx="584" cy="153" r="11" fill="#fff" stroke="url(#route-gradient)" stroke-width="3.5"/>
+              <circle cx="584" cy="153" r="3.7" fill="#6c61f6"/>
+            </g>
+
+            <circle class="pin-halo" cx="220" cy="350" r="35"/>
+            <g filter="url(#pin-shadow)">
+              <g class="pin-body">
+                <path d="M220 401C211 390 191 366 191 348C191 331.9 204 319 220 319C236 319 249 331.9 249 348C249 366 229 390 220 401Z" fill="#ff5b6e" stroke="#fff" stroke-width="4"/>
+                <circle cx="220" cy="348" r="10.5" fill="#fff"/>
+                <circle cx="220" cy="348" r="3.5" fill="#ff5b6e"/>
+              </g>
+            </g>
+
+            <g>
+              <rect x="67" y="301" width="86" height="35" rx="17.5" fill="#171c36"/>
+              <text x="110" y="324" text-anchor="middle" fill="#fff" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13.5" font-weight="600" letter-spacing=".1em">暂歇点</text>
+              <path d="M153 319C174 319 177 334 191 344" fill="none" stroke="#171c36" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2.5 4"/>
+              <circle cx="193" cy="345" r="3" fill="#171c36"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <figcaption id="map-caption">
+        <span class="caption-dot" aria-hidden="true"></span>
+        <span>当前状态</span>
+        <span class="caption-divider" aria-hidden="true"></span>
+        <strong>路线暂歇，重逢有期</strong>
+      </figcaption>
+    </figure>
+  </main>
+
+  <footer class="site-footer">
+    <span>导航 · 站点公告</span>
+    <span>感谢每一份理解与等待</span>
+  </footer>
+</body>
+</html>

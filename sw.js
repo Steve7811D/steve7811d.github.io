@@ -1,6 +1,6 @@
 // 导航站 Service Worker：同源页面优先读缓存、后台更新；图片等静态资源同理。
 // 站点文件更新后，下次访问会自动在后台取回新版本；如需强制清空旧缓存，修改 CACHE_NAME 即可。
-const CACHE_NAME = "campus-nav-v1";
+const CACHE_NAME = "campus-nav-v2";
 const SCOPE_URL = new URL(self.registration.scope);
 const SCOPE_PATH = SCOPE_URL.pathname;
 const PAGE_URL = new URL("./", SCOPE_URL).href;
